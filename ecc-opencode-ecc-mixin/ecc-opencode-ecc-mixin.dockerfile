@@ -14,7 +14,7 @@
 FROM node:24-slim AS build
 ARG ECC_HOME=/home/ecc
 ENV HOME=$ECC_HOME
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates jq \
  && mkdir -p "$ECC_HOME" \
  && apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY files/setup-ecc.sh /tmp/setup-ecc.sh

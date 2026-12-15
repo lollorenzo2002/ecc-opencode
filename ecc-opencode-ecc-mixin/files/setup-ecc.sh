@@ -19,3 +19,12 @@ npm run build:opencode
 ./install.sh --profile full --target opencode --enable-hooks
 
 echo "ECC installed (profile full, hooks enabled) into $HOME/.config/opencode"
+
+# Apply subagent_depth=2 to OpenCode experimental config (survives re-runs).
+# Seed from {} when absent so `set -e` does not abort on a missing opencode.json.
+OPENCODE_JSON="$HOME/.config/opencode/opencode.json"
+if [ ! -f "$OPENCODE_JSON" ]; then
+  echo "{}" > "$OPENCODE_JSON"
+fi
+tmp="$(mktemp)"
+jq '.experimental.subagent_depth = 2' "$OPENCODE_JSON" > "$tmp" && mv "$tmp" "$OPENCODE_JSON"
