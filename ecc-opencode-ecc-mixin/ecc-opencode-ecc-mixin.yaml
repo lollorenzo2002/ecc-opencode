@@ -1,0 +1,28 @@
+# syntax=docker/sandbox-kit:3
+# Everything Claude Code (ECC) mixin for the OpenCode sandbox workload v3.
+# Installs ECC with profile full and hooks enabled under $HOME/.config/opencode
+# of the sandbox agent user, preserving the workload entrypoint, user, home
+# and workspace mount.
+schemaVersion: "3"
+displayName: Everything Claude Code (ECC) mixin for OpenCode
+author: "FlowDeck"
+description: >-
+  Mixin that installs Everything Claude Code (ECC) from GitHub into an
+  OpenCode Docker Sandbox workload, profile full, hooks enabled. ECC files land
+  under ~/.config/opencode of the sandbox agent user. No credentials required.
+sourceUrl: https://github.com/affaan-m/ECC
+
+kind: mixin
+
+dockerfile: ./ecc-opencode-ecc-mixin.dockerfile
+
+capabilities:
+  # ECC downloads from github.com during build (builder network) and may call
+  # the npm registry at build time. Declared as documentation only; the build
+  # uses the builder network, not a runtime rule.
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - github.com:443
+          - registry.npmjs.org:443
